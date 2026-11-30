@@ -37,7 +37,7 @@ class Usuario:
 
         try:
             cursor.execute("""
-                            SELECT login, senha FROM tb_usuarios
+                            SELECT login, senha FROM tb_usuario
                             WHERE login = %s
                             AND senha = %s;
                             """, #segue a mesma ordem que
