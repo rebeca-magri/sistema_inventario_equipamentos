@@ -16,23 +16,21 @@ class Equipamento:
         try:
             cursor.execute("""
                             INSERT INTO tb_equipamento (numero_serie, login, nome_equipamento, categoria, data_aquisicao)  
-                            VALUES (%s, %s);
+                            VALUES (%s, %s, %s, %s, %s);
                             """, 
                             [numero_serie, login, nome_equipamento, categoria, data_aquisicao])
-
-            id_equipamento = cursor.lastrowid #id do novo equipamento adicionado
 
             conexao.commit()
             conexao.close()
 
-            return id_equipamento
+            return True
                     
         except Exception as e:
             print(f"ERRO AO INSERIR: {e}")
-            return None
+            return False
 
     @staticmethod
-    def recuperar_todos (numero_serie:str) -> list[dict]:
+    def recuperar_todos (login: str) -> list[dict]:
         conexao, cursor = Conexao().conectar() 
 
         if not conexao: #Se a conexao estiver vazia, ou seja é = None / 0
@@ -42,9 +40,9 @@ class Equipamento:
         try:
             cursor.execute("""
                             SELECT numero_serie, login, nome_equipamento, categoria, data_aquisicao FROM tb_equipamento
-                            WHERE numero_serie = %s;
+                            WHERE login = %s;
                             """, 
-                            [numero_serie])
+                            [login])
             
             resultado = cursor.fetchall() #retorna uma linha, ou seja uma pessoa apenas --> seria um fletchall, se retornasse mais de uma pessoa
 

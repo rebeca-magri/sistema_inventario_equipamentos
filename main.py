@@ -2,6 +2,7 @@ import flet as ft
 from src.view.cadastro_user_view import CadastroUsuarioView
 from src.view.login_user_view import LoginView
 from src.view.tela_user_view import UsuarioView
+from src.view.adicionar_equipamento_view import AdicionarEquipamentoView
 
 def main (pagina:ft.Page):
 
@@ -60,12 +61,17 @@ def main (pagina:ft.Page):
             tela = UsuarioView(pagina)
             tela.navigation_bar = construir_barra_de_navegacao(0) # Anexa a barra de navegação nessa tela, marcando o botão 0 como ativo
             pagina.views.append(tela)
+
+        elif pagina.route == "/adicionar_equipamento":
+            tela = AdicionarEquipamentoView(pagina)
+            tela.navigation_bar = construir_barra_de_navegacao(1) # Anexa a barra de navegação nessa tela, marcando o botão  como ativo
+            pagina.views.append(tela)
               
         pagina.update()
 
     pagina.on_route_change = roteamento #quando alguem quiser mudar a pagina chama o roteamento
     roteamento()
 
-    pagina.navigate("/login")
+    pagina.navigate("/adicionar_equipamento")
 
 ft.run(main)

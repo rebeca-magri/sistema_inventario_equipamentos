@@ -47,7 +47,8 @@ class CadastroUsuarioView(ft.View):
                             on_click = self.voltar_login,
                         )
 
-        self.controls = [titulo, 
+        self.controls = [   
+                            titulo, 
                             texto1, 
                             self.caixa_cadastrar_usuario,
                             self.caixa_cadastrar_senha,
