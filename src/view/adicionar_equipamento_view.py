@@ -74,7 +74,7 @@ class AdicionarEquipamentoView(ft.View):
                         ft.Row(
                             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                             controls=[
-                                ft.Text(f"# Número: {serie_atual}; Nome: {nome_atual}; Categoria: {cat_atual}; Data: {data_atual}",
+                                ft.Text(f"# Número: {serie_atual} - Nome: {nome_atual} - Categoria: {cat_atual} - Data: {data_atual}",
                                 size=15),
 
                                 ft.IconButton(

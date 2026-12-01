@@ -5,7 +5,7 @@ class Alocacao:
         pass
 
     @staticmethod
-    def recuperar_alocacao (numero_serie:str) -> list[dict]:
+    def recuperar_alocacao (login:str) -> list[dict]:
         conexao, cursor = Conexao().conectar() 
 
         if not conexao: #Se a conexao estiver vazia, ou seja é = None / 0
@@ -15,9 +15,9 @@ class Alocacao:
         try:
             cursor.execute("""
                             SELECT numero_serie, login, alocado_para, status FROM tb_alocacao
-                            WHERE numero_serie = %s;
+                            WHERE login = %s;
                             """, 
-                            [numero_serie])
+                            [login])
             
             resultado = cursor.fetchall() #retorna uma linha, ou seja uma pessoa apenas --> seria um fletchall, se retornasse mais de uma pessoa
 
@@ -28,3 +28,6 @@ class Alocacao:
         except Exception as e:
             print(f"ERRO AO TENTAR RECUPERAR: {e}")
             return []
+
+
+    

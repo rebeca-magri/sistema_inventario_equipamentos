@@ -41,23 +41,21 @@ class AlocacaoEquipamentosView(ft.View):
             )
 
             def fechar_bloquinho(e=None):
-                bloquinho.open = False
-                self.pagina.update()
-            
+                self.pagina.close(bloquinho)
+              
             def salvar_alocacao():
-                if not campo_alocado_para.value:
-                    self.pagina.show_dialog(
-                        ft.SnackBar(ft.Text("Informe para quem será alocado, por favor!", color="#ffffff"), bgcolor="#090036")
-                    )
-                    self.pagina.update()
+                if campo_status.value == "Alocado" and not campo_alocado_para.value:
+                    self.pagina.show_dialog(ft.SnackBar(ft.Text("Informe para quem será alocado, por favor!", color="#ffffff"), bgcolor="#090036"))
+                    return
 
             usuario = self.pagina.session.store.get("usuario_logado") or {}
             login_usuario = usuario.get("login") or usuario.get("Login")
+            destino = campo_alocado_para.value if campo_status.value == "Alocado" else ""
 
             sucesso = Alocacao().alocar(
                 numero_serie=serie_selecionada,
                 login=login_usuario,
-                alocado_para=campo_alocado_para.value,
+                alocado_para=destino,
                 status=campo_status.value,
             )
 
@@ -100,8 +98,8 @@ class AlocacaoEquipamentosView(ft.View):
 
             usuario = self.pagina.session.store.get("usuario_logado") or {} # Busca tanto o login quanto o usuario (melhor jeito, mais fácil)
             login_usuario = usuario.get("login") or usuario.get("Login")
-
-            equipam = Alocacao.recuperar_alocacao(login_usuario) # No recuperar_todos ele pede justamente o login
+           
+            equipam = Equipamento.recuperar_todos(login_usuario)
 
             if equipam: 
                 for eq in equipam: # Para cada item da categoria
@@ -121,7 +119,7 @@ class AlocacaoEquipamentosView(ft.View):
                             cells=[
                                 ft.DataCell(ft.Text(str(serie_atual))),
                                 ft.DataCell(ft.Text(str(status_atual))),
-                                ft.DataCell(ft.Text(str(login_usuario))),
+                                ft.DataCell(ft.Text(str(alocado_para))),
                                 ft.DataCell(botao_alocar),
                             ]
                         )
