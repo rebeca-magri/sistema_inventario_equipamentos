@@ -3,6 +3,7 @@ from src.view.cadastro_user_view import CadastroUsuarioView
 from src.view.login_user_view import LoginView
 from src.view.tela_user_view import UsuarioView
 from src.view.adicionar_equipamento_view import AdicionarEquipamentoView
+from src.view.equipamentos_view import EquipamentosView
 
 def main (pagina:ft.Page):
 
@@ -64,7 +65,12 @@ def main (pagina:ft.Page):
 
         elif pagina.route == "/adicionar_equipamento":
             tela = AdicionarEquipamentoView(pagina)
-            tela.navigation_bar = construir_barra_de_navegacao(1) # Anexa a barra de navegação nessa tela, marcando o botão  como ativo
+            tela.navigation_bar = construir_barra_de_navegacao(1) # Anexa a barra de navegação nessa tela, marcando o botão 1 como ativo
+            pagina.views.append(tela)
+
+        elif pagina.route == "/todos_equipamentos":
+            tela = EquipamentosView(pagina)
+            tela.navigation_bar = construir_barra_de_navegacao(2) # Anexa a barra de navegação nessa tela, marcando o botão 2 como ativo
             pagina.views.append(tela)
               
         pagina.update()
