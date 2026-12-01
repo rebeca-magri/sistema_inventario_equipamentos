@@ -99,7 +99,7 @@ class AlocacaoEquipamentosView(ft.View):
             usuario = self.pagina.session.store.get("usuario_logado") or {} # Busca tanto o login quanto o usuario (melhor jeito, mais fácil)
             login_usuario = usuario.get("login") or usuario.get("Login")
            
-            equipam = Equipamento.recuperar_todos(login_usuario)
+            equipam = Equipamento.recuperar_todos(login_usuario)  # Recebe login
 
             if equipam: 
                 for eq in equipam: # Para cada item da categoria

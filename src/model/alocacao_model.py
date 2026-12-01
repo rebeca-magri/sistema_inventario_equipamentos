@@ -29,5 +29,42 @@ class Alocacao:
             print(f"ERRO AO TENTAR RECUPERAR: {e}")
             return []
 
+    @staticmethod
+    def alocar(self, numero_serie: str, login: str, alocado_para: str, status: str) -> bool:
+        conexao, cursor = Conexao().conectar()
+
+        if not conexao:
+            print("Erro ao tentar conectar!")
+            return False
+
+        cursor.execute("""
+                SELECT numero_serie
+                FROM tb_alocacao 
+                WHERE numero_serie = %s;
+                """,
+                [numero_serie]
+            )
+        existe = cursor.fetchone()  
+
+        if existe:
+            cursor.execute("""
+                UPDATE tb_alocacao
+                SET login = %s, alocado_para = %s, status = %s
+                WHERE numero_serie = %s;
+                """, 
+                [login, alocado_para, status, numero_serie]
+            )
+        else:
+            cursor.execute("""
+                INSERT INTO tb_alocacao (numero_serie, login, alocado_para, status)
+                VALUES (%s, %s, %s, %s);
+                """, 
+                [numero_serie, login, alocado_para, status]
+            )
+
+        conexao.commit()
+        conexao.close()
+        return True
+
 
     
