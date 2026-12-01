@@ -1,5 +1,6 @@
 import flet as ft
 from src.model.equipamento_model import Equipamento
+from datetime import datetime
 
 class AdicionarEquipamentoView(ft.View):
     def __init__(self, pagina:ft.Page):
@@ -51,21 +52,29 @@ class AdicionarEquipamentoView(ft.View):
                 self.pagina.show_dialog(ft.SnackBar(ft.Text("Não foi possível excluir!", color="#ffffff"), bgcolor="#090036"),)
                 self.pagina.update()
 
-        # Função que busca tudo que tem no banco de dados
+        # Função que busca tudo que tem no banco de dados e acrescenta também
         def atualizar_lista():
             lista_historico.controls.clear() # Limpa
-            equipam = Equipamento.recuperar_todos(self.login) # Pega todos que seja do numero descrito
+
+            usuario = self.pagina.session.store.get("usuario_logado") or {} # Busca tanto o login quanto o usuario (melhor jeito, mais fácil)
+            login_usuario = usuario.get("login") or usuario.get("Login")
+
+            equipam = Equipamento.recuperar_todos(login_usuario) # No recuperar_todos ele pede justamente o login
 
             if equipam: 
                 for eq in equipam: # Para cada item da categoria
                     serie_atual = eq.get("numero_serie", "")
-                    nome_atual = eq.get("nome", "Sem nome")
+                    nome_atual = eq.get("nome_equipamento", "Sem nome") # Busca igual no Banco de Dados
+                    cat_atual = eq.get("categoria", "")
+                    data_banco = eq.get("data_aquisicao") 
 
+                    data_atual = (data_banco.strftime("%d/%m/%Y") if data_banco else "00/00/0000")  # Transforma para 00/00/0000
+                    
                     lista_historico.controls.append(
                         ft.Row(
                             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                             controls=[
-                                ft.Text(f"#{[serie_atual]} - {nome_atual}",
+                                ft.Text(f"# Número: {serie_atual}; Nome: {nome_atual}; Categoria: {cat_atual}; Data: {data_atual}",
                                 size=15),
 
                                 ft.IconButton(
@@ -82,12 +91,16 @@ class AdicionarEquipamentoView(ft.View):
                     ft.Text("Nenhum equipamento cadastrado no banco!", color="#777777") 
                 )
 
+            self.pagina.update()
+
+        atualizar_lista()
+
         container = ft.Container(
             width=720,
             padding=15,
             content=ft.Column(
                 controls=[
-                    ft.Text("Histórico de Cadastros", size=16, weight=ft.FontWeight.BOLD), 
+                    ft.Text("Histórico de Equipamentos", size=16, weight=ft.FontWeight.BOLD), 
                     ft.Divider(), #linha divisioria fofa
                     lista_historico,
                 ]
@@ -105,26 +118,32 @@ class AdicionarEquipamentoView(ft.View):
                 self.page.update()
 
             else:
-                resultado = Equipamento().adicionar(nome, self.pagina.session.store.get("usuario_logado")["login"]) # Como so queria o login, especifiquei com colchete
-                if resultado is None:
-                    self.page.show_dialog(ft.SnackBar(ft.Text("Esse login não existe!", color="#ffffff"), bgcolor="#090036"))
-                
-                usuario = self.pagina.session.get("usuario_logado")
-                login_usuario = usuario["login"] if usuario else None
+                try:
+                    data = datetime.strptime(data, "%d/%m/%Y").strftime("%Y-%m-%d") # Transforma a data para o jeito certo
+                    data_valida = True
+                except ValueError:
+                    data_valida = False
+                    self.page.show_dialog(
+                        ft.SnackBar(ft.Text("Formato inválido! Use a data DD/MM/AAAA.",color="#ffffff"), bgcolor="#090036",))
+                    self.page.update()
 
-                resultado = Equipamento().adicionar(numero, nome, cat, data, login_usuario)
+                if data_valida: # Se for True
+                    usuario = self.pagina.session.store.get("usuario_logado")
+                    login_usuario = usuario["login"] if usuario else None
 
-            if resultado is None:
-                self.pagina.open(ft.SnackBar(ft.Text("Erro ao salvar ou login inexistente!", color="#ffffff"), bgcolor="#090036"))
-            else:
-                numeroserie.value = ""
-                nomeequipamento.value = ""
-                categoria.value = ""
-                dataaquisicao.value = ""
+                    resultado = Equipamento().adicionar(numero, login_usuario, nome, cat, data) 
+                    if resultado is None: # Se não funcionar o código de cima
+                        self.page.show_dialog(ft.SnackBar(ft.Text("Erro ao salvar ou login inexistente!", color="#ffffff"), bgcolor="#090036",))
 
-                self.pagina.open(ft.SnackBar(ft.Text("Equipamento salvo com sucesso!", color="#ffffff"), bgcolor="#160377"))
-                # Carrega os dados do banco 
-                atualizar_lista()
+                    else: # Se o código acima funcionar
+                        numeroserie.value = ""
+                        nomeequipamento.value = ""
+                        categoria.value = ""
+                        dataaquisicao.value = ""
+
+                        self.pagina.show_dialog(ft.SnackBar(ft.Text("Equipamento salvo com sucesso!", color="#ffffff"),bgcolor="#160377",))
+                        
+                        atualizar_lista() # Carrega os dados do banco
 
 
         self.controls = [

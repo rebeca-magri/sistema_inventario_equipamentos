@@ -72,6 +72,6 @@ def main (pagina:ft.Page):
     pagina.on_route_change = roteamento #quando alguem quiser mudar a pagina chama o roteamento
     roteamento()
 
-    pagina.navigate("/adicionar_equipamento")
+    pagina.navigate("/login")
 
 ft.run(main)

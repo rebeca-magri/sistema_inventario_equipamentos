@@ -71,6 +71,6 @@ class CadastroUsuarioView(ft.View):
                 self.page.show_dialog(ft.SnackBar(ft.Text("Houve um problema ao registrar seus dados!", color="#ffffff"), bgcolor="#090036"))
                 self.page.update()
 
-    #funçao assincrona: permite que o programa continue executando outras tarefas em segundo plano enquanto espera a conclusão de uma operação demorada
+    #funçao assincrona: permite que o programa continue executando outras tarefas em segundo plano enquanto espera a conclusão de uma operação 
     async def voltar_login(self):
         await self.pagina.push_route("/login") # await --> nao esperar

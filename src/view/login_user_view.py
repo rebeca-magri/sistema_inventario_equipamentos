@@ -72,9 +72,9 @@ class LoginView(ft.View):
                 self.page.show_dialog(ft.SnackBar(ft.Text("Houve um problema no acesso!", color="#ffffff"), bgcolor="#090036"))
                 self.page.update()
 
-    async def cadastrar_se(self):
+    async def cadastrar_se(self):   # se ele precisar cadastrar entra em Cadastro
         await self.pagina.push_route("/cadastro")
 
-    async def verificando(self):
-        await self.pagina.push_route("/categoria")
+    async def verificando(self):    # ao verificar se o login e seha existem entra em Usuario
+        await self.pagina.push_route("/usuario")
         
