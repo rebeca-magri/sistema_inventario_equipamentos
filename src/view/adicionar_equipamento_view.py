@@ -37,7 +37,7 @@ class AdicionarEquipamentoView(ft.View):
                     )
 
         lista_historico = ft.Column(
-            spacing=8,
+            spacing=8,  # Define 8 pixels de distância vertical entre os textos
             scroll=ft.ScrollMode.AUTO,
             height=200,
         )
@@ -136,7 +136,8 @@ class AdicionarEquipamentoView(ft.View):
                         self.page.show_dialog(ft.SnackBar(ft.Text("Erro ao salvar ou login inexistente!", color="#ffffff"), bgcolor="#090036",))
 
                     else: # Se o código acima funcionar
-                        numeroserie.value = ""
+                        # reset #
+                        numeroserie.value = ""  
                         nomeequipamento.value = ""
                         categoria.value = ""
                         dataaquisicao.value = ""

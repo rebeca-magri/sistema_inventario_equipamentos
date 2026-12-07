@@ -43,7 +43,7 @@ class EquipamentosView(ft.View):
             equipam = Equipamento.recuperar_todos(login_usuario) # No recuperar_todos ele pede justamente o login
 
             if equipam: 
-                for eq in equipam: # Para cada item da categoria
+                for eq in equipam: # Para CADA item da categoria
                     serie_atual = eq.get("numero_serie", "")
                     nome_atual = eq.get("nome_equipamento", "Sem nome") # Busca igual no Banco de Dados
                     cat_atual = eq.get("categoria", "")

@@ -23,7 +23,7 @@ class AlocacaoEquipamentosView(ft.View):
                 ) 
 
         def bloquinho_alocar(dados: dict):
-            serie_selecionada = dados.get("numero_serie", "")
+            serie_selecionada = dados.get("numero_serie", "") # Pega a serie desde o inicio
 
             campo_alocado_para = ft.TextField(
                 label="Alocado para (Nome/Login)",
@@ -40,7 +40,7 @@ class AlocacaoEquipamentosView(ft.View):
                 ],
             )
 
-            bloquinho = ft.AlertDialog(
+            bloquinho = ft.AlertDialog( # Caixinha flutuante
                 modal=True,
                 title=ft.Text(f"Alocar Equipamento #{serie_selecionada}"),
                 content=ft.Column(
@@ -55,22 +55,18 @@ class AlocacaoEquipamentosView(ft.View):
 
             def fechar_bloquinho(e=None):  # se apertar para sair
                 bloquinho.open = False
-                self.pagina.update()  # Corrigido de self.page para self.pagina
+                self.pagina.update() 
 
-            def salvar_alocacao(e=None):  # Adicionado (e=None)
-                if campo_status.value == "Alocado" and not campo_alocado_para.value:
-                    self.pagina.show_dialog(
-                        ft.SnackBar(
-                            ft.Text("Informe para quem será alocado, por favor!", color="#ffffff"),
-                            bgcolor="#090036",
-                        )
-                    )
+            def salvar_alocacao(e=None): # se apertar para salvar
+                if campo_status.value == "Alocado" and not campo_alocado_para.value: # Tem que informar por que nao pode estar vazio
+                    self.pagina.show_dialog(ft.SnackBar(ft.Text("Informe para quem será alocado, por favor!", color="#ffffff"), bgcolor="#090036",)
+                                            )
                     return
 
                 usuario = self.pagina.session.store.get("usuario_logado") or {}
                 login_usuario = usuario.get("login") or usuario.get("Login")
 
-                # Se o status for "Alocado", então é para alguem, caso contrário, será para Ninguém
+                # Se o status for "Alocado", então é para alguem, caso contrário, será para Ninguém e será Disponível
                 if campo_status.value == "Alocado":
                     alguem = campo_alocado_para.value
                 else:
@@ -84,25 +80,18 @@ class AlocacaoEquipamentosView(ft.View):
                 )
 
                 # Parte de atualização, então fecha e atualiza
-                if alocado:
+                if alocado: # Se for true
                     fechar_bloquinho()
                     atualizar_lista()
-                    self.pagina.show_dialog(
-                        ft.SnackBar(
-                            ft.Text("Alocação atualizada com sucesso!", color="#ffffff"),
-                            bgcolor="#160377",
-                        )
+                    self.pagina.show_dialog(ft.SnackBar(ft.Text("Alocação atualizada com sucesso!", color="#ffffff"), bgcolor="#160377",)
                     )
                 else:
                     self.pagina.show_dialog(
-                        ft.SnackBar(
-                            ft.Text("Erro ao salvar alocação!", color="#ffffff"),
-                            bgcolor="#090036",
-                        )
+                        ft.SnackBar(ft.Text("Erro ao salvar alocação!", color="#ffffff"), bgcolor="#090036",)
                     )
                 self.pagina.update()
 
-            # AlertDialog é uma caixinha
+            # Parte de baixo, BOTOES
             bloquinho.actions = [
                 ft.TextButton("Cancelar", on_click=fechar_bloquinho),
                 ft.Button(
@@ -140,13 +129,14 @@ class AlocacaoEquipamentosView(ft.View):
                                 break
 
                     # Atualiza os dados para o bloquinho abrir com o valor atual na próxima vez
+                    # Banco de dados
                     eq["status"] = status_atual
                     if alocado_para == "Ninguém":
                         eq["alocado_para"] = ""
                     else:
                         eq["alocado_para"] = alocado_para
 
-                    botao_alocar = ft.IconButton( # Botao de excluir
+                    botao_alocar = ft.IconButton( # Botao de excluir para cada item
                         icon=ft.Icons.BOOKMARKS_ROUNDED,
                         icon_color="blue",
                         tooltip="Alocar Equipamento",

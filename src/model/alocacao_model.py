@@ -37,16 +37,17 @@ class Alocacao:
             print("Erro ao tentar conectar!")
             return False
 
+        # Para ver se essa serie realmente existe
         cursor.execute("""
                 SELECT numero_serie
                 FROM tb_alocacao 
-                WHERE numero_serie = %s;
+                WHERE numero_serie = %s; 
                 """,
                 [numero_serie]
             )
         existe = cursor.fetchone()  
 
-        if existe:
+        if existe: # Se existir pode alterar esses valores
             cursor.execute("""
                 UPDATE tb_alocacao
                 SET login = %s, alocado_para = %s, status = %s
@@ -54,7 +55,7 @@ class Alocacao:
                 """, 
                 [login, alocado_para, status, numero_serie]
             )
-        else:
+        else: # Se não existir pode aloque esses valores
             cursor.execute("""
                 INSERT INTO tb_alocacao (numero_serie, login, alocado_para, status)
                 VALUES (%s, %s, %s, %s);
