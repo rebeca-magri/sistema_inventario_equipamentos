@@ -1,5 +1,6 @@
 import flet as ft
 from src.model.equipamento_model import Equipamento
+from src.model.alocacao_model import Alocacao
 
 class EquipamentosView(ft.View):
     def __init__(self, pagina:ft.Page):
@@ -24,15 +25,18 @@ class EquipamentosView(ft.View):
                 )
 
         # Função do DELETE no banco e atualiza a lista
-        def excluir_equipamento(numero_serie:int):
+        def excluir_equipamento(numero_serie:str):
+            verifica_conexao_alocacao = Alocacao.verificar_vinculo(numero_serie=numero_serie) # se a serie estiver de acordo --> serie = serie
+
             if Equipamento.excluir(numero_serie):
                 atualizar_lista()
-                self.pagina.show_dialog(ft.SnackBar(ft.Text("Equipamento excluído com sucesso!", color="#ffffff"), bgcolor="#160377"))
-                self.pagina.update()
+                if verifica_conexao_alocacao: # Se existir esse vinculo
+                    self.pagina.show_dialog(ft.SnackBar(ft.Text("Este equipamento tem conexão com alguma pessoa, por isso ambos foram excluídos!", color="#ffffff"), bgcolor="#090036"))
+                else:
+                    self.pagina.show_dialog(ft.SnackBar(ft.Text("Equipamento excluído com sucesso!", color="#ffffff"), bgcolor="#160377"))
             else:
-                self.pagina.show_dialog(ft.SnackBar(ft.Text("Não foi possível excluir!", color="#ffffff"), bgcolor="#090036"),)
-                self.pagina.update()
-
+                self.pagina.show_dialog(ft.SnackBar(ft.Text("Não foi possível excluir!", color="#ffffff"), bgcolor="#090036"))
+            self.pagina.update()
 
         def atualizar_lista():
             tabela.rows.clear() # Limpa as linhas da tabela

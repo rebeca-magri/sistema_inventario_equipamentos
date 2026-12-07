@@ -68,4 +68,35 @@ class Alocacao:
         return True
 
 
-    
+    @staticmethod
+    def verificar_vinculo(numero_serie: str = None, alocado_para: str = None) -> list[dict]: # Com o None da para passar só a pessoa ou só a série
+        conexao, cursor = Conexao().conectar()
+
+        if not conexao:
+            print("Erro ao tentar conectar!")
+            return []
+
+        try:
+            # Se mandou o equipamento, procura ele na tabela
+            if numero_serie:
+                cursor.execute("""
+                            SELECT alocado_para FROM tb_alocacao
+                            WHERE numero_serie = %s;
+                            """, 
+                        [numero_serie])
+
+            # Se mandou a pessoa, procura ela na tabela
+            elif alocado_para:
+                cursor.execute("""
+                            SELECT numero_serie FROM tb_alocacao 
+                            WHERE alocado_para = %s;
+                            """, 
+                        [alocado_para])
+
+            resultado = cursor.fetchall()
+            conexao.close()
+            return resultado
+
+        except Exception as e: # manda direto o erro
+            print(f"ERRO AO VERIFICAR: {e}")
+            return []

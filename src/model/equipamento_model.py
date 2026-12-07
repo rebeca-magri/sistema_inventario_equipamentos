@@ -62,7 +62,15 @@ class Equipamento:
                 print("Erro ao tentar conectar!")
                 return False
         
-        try:
+        try: # Apaga os dois ao mesmo tempo se houver conexao entre ambos
+            # Apaga a conexao na tabela de alocações
+            cursor.execute("""
+                            DELETE FROM tb_alocacao
+                            WHERE numero_serie = %s;
+                            """, 
+                            [numero_serie])
+
+            # Apaga a conexao na tabela de equipamento
             cursor.execute("""
                             DELETE FROM tb_equipamento
                             WHERE numero_serie = %s;
