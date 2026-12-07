@@ -27,7 +27,7 @@ def main (pagina:ft.Page):
         DESTINATIONS = [  
             (f"{nome_usuario}", ft.Icons.PERSON_OUTLINED, ft.Icons.PERSON),
             ("Cadastrar Equipamentos", ft.Icons.CATEGORY_OUTLINED, ft.Icons.CATEGORY),
-            ("Todas os Equipamentos", ft.Icons.RECEIPT_LONG_OUTLINED, ft.Icons.RECEIPT_LONG),
+            ("Todos os Equipamentos", ft.Icons.RECEIPT_LONG_OUTLINED, ft.Icons.RECEIPT_LONG),  
             ("Alocação", ft.Icons.ASSIGNMENT_IND_OUTLINED, ft.Icons.ASSIGNMENT_IND),
             ("Sair", ft.Icons.LOGOUT_OUTLINED, ft.Icons.LOGOUT),
         ]

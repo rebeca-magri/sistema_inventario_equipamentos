@@ -30,7 +30,7 @@ class Alocacao:
             return []
 
     @staticmethod
-    def alocar(self, numero_serie: str, login: str, alocado_para: str, status: str) -> bool:
+    def alocar(numero_serie: str, login: str, alocado_para: str, status: str) -> bool:
         conexao, cursor = Conexao().conectar()
 
         if not conexao:
